@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SELISE Group: one accountable partner</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("m")</script>
+<style>
+:root{--ink:#000;--paper:#f2f2ef;--blue:#188bff;--btn:#0f74da;--deep:#002142;--muted:#a9a9a9;--line:#262626;--hdr:72px;
+  --ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-color:#3a3a3a #000}
+body{margin:0;background:var(--ink);color:#fff;font:400 17px/1.6 "Hanken Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1360px;margin:0 auto;padding:0 48px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.arrow{width:24px;height:24px;flex:none;display:inline-grid;place-items:center;background:var(--btn);transition:transform .3s var(--ease)}
+.arrow svg{width:12px;height:12px}
+.go{display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:16px;text-decoration:none}
+.go:hover .arrow{transform:translateX(5px)}
+.go:hover span{text-decoration:underline;text-underline-offset:6px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid #141414}
+header .wrap{display:flex;align-items:center;gap:44px;height:var(--hdr)}
+.logo img{height:38px;width:auto}
+nav{display:flex;gap:32px;margin-right:auto;font-size:15px;font-weight:500}
+nav a{text-decoration:none;color:#e6e6e6}
+nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:7px}
+header .cta{font-size:15px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:calc(100svh - var(--hdr));display:flex;align-items:flex-end}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.2) 55%,rgba(0,0,0,0) 100%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px;align-items:end;padding-top:80px;padding-bottom:96px}
+.hero h1{margin:0;font:600 clamp(48px,6.4vw,96px)/.96 "Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:-.025em;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.side{max-width:400px;padding-bottom:8px}
+.side .dash{display:block;width:44px;height:4px;background:var(--blue);margin-bottom:24px}
+.side p{margin:0 0 26px;font-size:17px;line-height:1.6;color:#dedede}
+.side .note{margin:22px 0 0;font-size:14px;color:var(--muted)}
+.pause{position:absolute;z-index:2;left:48px;bottom:36px;width:30px;height:30px;display:grid;place-items:center;background:#1c1c1c;color:#fff;border:0;cursor:pointer}
+.pause:hover{background:#333}
+.pause svg{width:10px;height:10px}
+
+/* people band */
+.people{position:relative;background:#000}
+.people figure{margin:0;position:relative;height:min(88vh,860px);overflow:hidden;clip-path:inset(var(--clip,8%) var(--clip,8%) 0 var(--clip,8%))}
+.people img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(calc(1.08 - var(--k,0) * .08))}
+.people figure::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,0) 55%)}
+.people .cap{position:absolute;z-index:1;left:0;right:0;bottom:56px}
+.people h2{margin:0;max-width:20ch;font:500 clamp(34px,4.2vw,62px)/1.04 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;text-wrap:balance}
+.people p{margin:18px 0 0;max-width:52ch;color:#e0e0e0}
+
+/* handoffs */
+.gaps{padding:150px 0 150px}
+.gaps h2{margin:0 0 64px;max-width:22ch;font:500 clamp(34px,3.8vw,54px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.015em;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.card{min-height:400px;padding-bottom:32px;display:flex;flex-direction:column;padding:28px 28px 0;transition:transform .45s var(--ease)}
+.card:hover{transform:translateY(-8px)}
+.card .route{font-weight:600;font-size:14px}
+.card h3{margin:20px 0 14px;font:500 23px/1.22 "Hanken Grotesk",sans-serif;text-wrap:balance}
+.card p{margin:0;font-size:15.5px;line-height:1.55}
+.card svg{margin-top:auto;width:calc(100% + 32px);margin-left:-16px;height:180px;margin-bottom:12px}
+.c1{background:#1e1e1e}.c1 p{color:#cfcfcf}
+.c2{background:var(--paper);color:#111}.c2 p{color:#3a3a3a}
+.c3{background:var(--btn)}.c3 p{color:#fff}
+.c4{background:#000;box-shadow:inset 0 0 0 1px #3a3a3a}.c4 p{color:#cfcfcf}
+
+/* lifecycle */
+.life{border-top:1px solid var(--line);padding:140px 0 60px}
+.life .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:start}
+.life .pin{position:sticky;top:calc(var(--hdr) + 56px)}
+.life h2{margin:0;font:500 clamp(44px,5.6vw,88px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.025em;text-wrap:balance}
+.life .lead{margin:28px 0 36px;max-width:46ch;color:#d0d0d0}
+.steps{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+.steps li{flex:1;height:4px;background:#2a2a2a;transition:background .4s var(--ease)}
+.steps li.on{background:var(--blue)}
+.stepnames{display:flex;justify-content:space-between;margin-top:12px;font-size:13px;color:var(--muted)}
+.stage{margin-bottom:120px}
+.stage:last-child{margin-bottom:80px}
+.stage h3{margin:28px 0 12px;font:500 44px/1 "Hanken Grotesk",sans-serif;letter-spacing:-.02em}
+.stage p{margin:0;max-width:56ch;color:#d4d4d4}
+.stage .go{margin-top:22px}
+.vis{aspect-ratio:16/10;overflow:hidden;background:#111;position:relative}
+.vis img{width:100%;height:100%;object-fit:cover}
+.vis.white{background:#fff}.vis.white img{object-fit:contain;padding:4%}
+.panel{height:100%;padding:34px 36px;display:flex;flex-direction:column;justify-content:space-between}
+.panel.paper{background:var(--paper);color:#111}
+.panel.blue{background:var(--btn)}
+.panel.dark{background:#1a1a1a}
+.panel .big{font:500 clamp(28px,3vw,42px)/1.12 "Hanken Grotesk",sans-serif;letter-spacing:-.015em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;font-size:14px;font-weight:500;border:1px solid currentColor;border-color:rgba(0,0,0,.25)}
+.panel.blue .chips span,.panel.dark .chips span{border-color:rgba(255,255,255,.35)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.35)}
+.tiers div{padding:16px 12px 0 0;font-size:14px;color:#fff}
+.tiers b{display:block;font:600 28px/1 "Hanken Grotesk",sans-serif;color:#fff;margin-bottom:8px}
+
+/* products */
+.products{padding:140px 0 150px;border-top:1px solid var(--line)}
+.products .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:48px}
+.products h2{margin:0;font:500 clamp(34px,3.8vw,54px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.015em}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shelf a{text-decoration:none}
+.shelf figure{margin:0}
+.shelf .frame{aspect-ratio:1152/1500;overflow:hidden;background:#0b0b0b}
+.shelf img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.shelf a:hover img{transform:scale(1.04)}
+.shelf figcaption{display:flex;justify-content:space-between;align-items:center;padding-top:16px;font-weight:600;font-size:18px}
+
+/* proof */
+.proof{background:var(--paper);color:#111;padding:140px 0}
+.proof h2{margin:0 0 64px;max-width:24ch;font:500 clamp(34px,3.8vw,54px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.015em;text-wrap:balance}
+.proof .cols{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:72px}
+.proof .feature img{width:100%;aspect-ratio:2190/1290;object-fit:cover}
+.proof .feature h3{margin:28px 0 12px;font:500 28px/1.2 "Hanken Grotesk",sans-serif;max-width:30ch}
+.proof .feature p{margin:0 0 22px;color:#3a3a3a;max-width:58ch}
+.proof .list article{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid #cfcfca}
+.proof .list h4{margin:0 0 14px;font:500 21px/1.3 "Hanken Grotesk",sans-serif}
+.proof .go{font-size:15px}
+.proof .arrow svg path{stroke:#fff}
+.facts{margin-top:110px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #111}
+.facts div{padding:26px 24px 0 0}
+.facts b{display:block;font:500 clamp(40px,4.4vw,64px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.facts span{display:block;margin-top:10px;font-size:15px;color:#4a4a4a}
+.fine{margin:48px 0 0;font-size:14.5px;color:#4a4a4a;max-width:92ch}
+
+/* cta */
+.cta-band{position:relative;overflow:hidden;padding:170px 0 160px;background:#000}
+.cta-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.cta-band .wrap{position:relative}
+.cta-band h2{margin:0;max-width:18ch;font:600 clamp(42px,5.4vw,84px)/.98 "Hanken Grotesk",sans-serif;text-transform:uppercase;letter-spacing:-.025em;text-wrap:balance}
+.cta-band p{margin:28px 0 36px;max-width:56ch;color:#e4e4e4}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:18px 24px;background:#fff;color:#000;font-weight:600;text-decoration:none;transition:background .3s var(--ease)}
+.btn:hover{background:#dbeaff}
+.btn .arrow{background:#000}
+
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer img{height:30px;width:auto}
+
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card{min-height:440px}
+}
+@media (max-width:900px){
+  .wrap{padding:0 22px}
+  header nav{display:none}
+  header .wrap{justify-content:space-between}
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding-bottom:88px}
+  .pause{left:22px}
+  .people figure{height:78vh;clip-path:none}
+  .life .wrap,.proof .cols{grid-template-columns:1fr;gap:56px}
+  .life .pin{position:static}
+  .stage{margin-bottom:80px}
+  .stage h3{font-size:36px}
+  .shelf{grid-template-columns:1fr;gap:40px}
+  .products .head{flex-direction:column;align-items:flex-start}
+  .facts{grid-template-columns:repeat(2,1fr);row-gap:24px}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .card{min-height:0}
+  .card svg{height:130px}
+  .gaps,.proof{padding:100px 0}
+  .tiers b{font-size:22px}
+  .panel{padding:24px}
+  .vis{aspect-ratio:4/3}
+}
+
+/* ===== added sections ===== */
+.go.ghost{margin-top:14px;color:#dedede}.go.ghost .arrow{background:transparent;box-shadow:inset 0 0 0 1px #5a5a5a}
+.hero{flex-direction:column;justify-content:flex-end;align-items:stretch}
+.hero .wrap{padding-bottom:96px}
+.chainwrap{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);padding:26px 0 30px}
+.chain{list-style:none;margin:0;padding:0 0 0 46px;display:flex;align-items:center;gap:14px}
+.chain li{display:flex;flex-direction:column;gap:4px;white-space:nowrap}
+.chain b{font-weight:600;font-size:15px}
+.chain span{font-size:13px;color:var(--muted)}
+.chain .gap{flex:1;min-width:30px}
+.chain .gap svg{width:100%;height:12px;overflow:visible}
+.chain .gap path{fill:none;stroke:#555;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.chain .gap .sp{stroke:#ff7a7a;stroke-width:2}
+.m .chain .sp{animation:spark 2.4s ease-in-out infinite;animation-delay:calc(var(--g,0) * .35s)}
+@keyframes spark{0%,100%{opacity:.25}45%,55%{opacity:1}}
+.links{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.links .go{margin-top:0}
+.stage p a{color:#fff;text-underline-offset:4px;text-decoration-color:var(--blue)}
+.ticks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;max-width:56ch;color:#d4d4d4}
+.ticks li{position:relative;padding-left:22px}
+.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--blue)}
+.aside{margin-top:14px!important;font-size:15px;color:var(--muted)!important}
+.stage h3 small{font-size:18px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:8px}
+.panel.staff{background:#e7f1ff;color:#002142}
+.models{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid rgba(0,33,66,.25)}
+.models div{padding-top:14px}
+.models dt{font-weight:700;font-size:15px;margin-bottom:6px}
+.models dd{margin:0;font-size:14px;line-height:1.45;color:#1d3a57}
+.why{padding:140px 0 130px;border-top:1px solid var(--line)}
+.why h2{margin:0;max-width:22ch;font:500 clamp(34px,3.8vw,54px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.015em;text-wrap:balance}
+.why .facts{margin-top:72px;border-top:2px solid #fff}
+.why .facts span{color:var(--muted)}
+.trust{margin-top:72px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:64px;align-items:start}
+.trust .big{margin:0;font:500 clamp(24px,2.2vw,32px)/1.3 "Hanken Grotesk",sans-serif;max-width:28ch}
+.trust ul{list-style:none;margin:0;padding:0;border-top:1px solid #333}
+.trust li{padding:16px 0;border-bottom:1px solid #333;color:#d4d4d4}
+.proof .cols{align-items:center}
+.feature-tx h3{margin:0 0 24px;font:500 clamp(24px,2.2vw,32px)/1.25 "Hanken Grotesk",sans-serif}
+.inds{margin-top:96px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.ind{border-top:2px solid #111;padding-top:22px;display:flex;flex-direction:column}
+.ind h3{margin:0 0 10px;font:600 20px/1.25 "Hanken Grotesk",sans-serif}
+.ind p{margin:0 0 8px;color:#3a3a3a;font-size:15.5px}
+.logos{list-style:none;margin:auto 0 28px;padding:28px 0 0;display:flex;align-items:center;gap:32px;min-height:84px}
+.logos li{display:flex;align-items:center}
+.logos img{display:block;max-width:none;height:auto;filter:grayscale(1) brightness(.35);opacity:.85;transition:filter .5s var(--ease),opacity .5s,transform .5s var(--ease)}
+.ind:hover .logos img{filter:none;opacity:1}
+.ind:hover .logos img{transform:translateY(-2px)}
+.ind .go{font-size:15px}
+.locations{padding:140px 0;border-top:1px solid var(--line);background:#00101f}
+.locations h2{margin:0 0 56px;max-width:24ch;font:500 clamp(34px,3.8vw,54px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.015em;text-wrap:balance}
+.mapbox{position:relative}
+.map{width:100%;height:auto;display:block;overflow:visible}
+.map .grid-dots{fill:#fff;opacity:.13}
+.map .regions text{fill:#7e93a8;font:600 13px "Hanken Grotesk",sans-serif;letter-spacing:.24em}
+.map .arc{fill:none;stroke:var(--blue);stroke-width:1.5;opacity:.7}
+.map .ring{fill:var(--blue);opacity:.2;transform-box:fill-box;transform-origin:center}
+.map .core{fill:var(--blue);transition:r .3s}
+.map .labels text{fill:#e6e6e6;font:500 17px "Hanken Grotesk",sans-serif;transition:fill .3s}
+.map .hot .core{r:9}
+.map .labels text.hot{fill:var(--blue)}
+.m .map .ring{animation:pulse 2.8s ease-out infinite;animation-delay:calc(var(--i) * .3s)}
+@keyframes pulse{0%{transform:scale(.4);opacity:.5}100%{transform:scale(1.9);opacity:0}}
+.m .mapbox .arc{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(300ms + var(--i) * 150ms)}
+.m .mapbox.in .arc{stroke-dashoffset:0}
+.m .mapbox .hub,.m .mapbox .labels text{opacity:0;transition:opacity .6s;transition-delay:calc(200ms + var(--i,0) * 150ms)}
+.m .mapbox.in .hub,.m .mapbox.in .labels text{opacity:1}
+.hublist{margin-top:64px;display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:48px}
+.region h3{margin:0 0 6px;font:600 15px/1 "Hanken Grotesk",sans-serif;color:#7e93a8;letter-spacing:.06em}
+.region ul{list-style:none;margin:0;padding:0}
+.region li{padding:16px 0 16px 16px;border-bottom:1px solid #1d2b39;cursor:default;position:relative;transition:background .3s}
+.region li::before{content:"";position:absolute;left:0;top:22px;width:6px;height:6px;background:#3a5068;transition:background .3s}
+.region li.hot,.region li:focus-visible{background:rgba(24,139,255,.08)}
+.region li.hot::before{background:var(--blue)}
+.region b{display:block;font-weight:600}
+.region b span{font-weight:400;color:#7e93a8}
+.region p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:#b8c4cf}
+.region:first-child ul{columns:2;column-gap:32px}
+.region:first-child li{break-inside:avoid}
+.products h2{margin:0 0 56px}
+.pgroup + .pgroup{margin-top:64px}
+.pgroup h3{margin:0 0 20px;font:600 15px/1 "Hanken Grotesk",sans-serif;color:var(--muted);letter-spacing:.04em}
+.shelf.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shelf.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tile{display:flex;flex-direction:column;text-decoration:none;min-height:420px;background:#111;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}
+.tile .frame{aspect-ratio:4/5;flex:none;overflow:hidden;background:#0b0b0b}
+.tile .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;transform:scale(1.09);transition:transform .8s var(--ease)}
+.tile:hover .frame img{transform:scale(1.15)}
+.tile .tx{padding:24px 24px 26px;flex:1;display:flex;flex-direction:column}
+.tile .dom{margin-top:auto}
+.tile h4{margin:0 0 10px;font:600 22px/1.2 "Hanken Grotesk",sans-serif}
+.tile p{margin:0 0 18px;font-size:15px;line-height:1.5;color:#cfcfcf}
+.tile .dom{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600}
+.tile:hover .arrow{transform:translateX(5px)}
+.ai{font-style:normal;font-size:11px;font-weight:700;padding:5px 9px;margin-left:10px;vertical-align:4px;background:var(--btn);color:#fff;letter-spacing:.04em}
+.tile.light{background:#eaf2fb;color:#002142}.tile.light p{color:#2d4660}.tile.light .frame{background:transparent;flex:1}.tile.light .frame img{object-fit:contain;padding:24px 0 0}
+.tile.blue{background:var(--btn)}.tile.blue p{color:#fff}.tile.blue .ai{background:#fff;color:var(--btn)}.tile.blue .arrow{background:#002142}
+.tile.paper{background:var(--paper);color:#111}.tile.paper p{color:#3a3a3a}
+.tile.dark{background:#1e1e1e}
+.shelf.two .tile{min-height:360px}
+.shelf.two .frame{aspect-ratio:16/10}
+.faq{padding:140px 0;border-top:1px solid var(--line)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:80px;align-items:start}
+.faq h2{margin:0;font:500 clamp(34px,3.8vw,54px)/1.08 "Hanken Grotesk",sans-serif;letter-spacing:-.015em}
+.qs{border-top:1px solid #333}
+details{border-bottom:1px solid #333}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font:500 21px/1.3 "Hanken Grotesk",sans-serif}
+summary::-webkit-details-marker{display:none}
+summary:hover span{color:var(--blue)}
+.pm{position:relative;flex:none;width:28px;height:28px;background:#1c1c1c;transition:background .3s,transform .5s var(--ease)}
+.pm::before,.pm::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:#fff}
+.pm::after{transform:rotate(90deg);transition:transform .5s var(--ease)}
+details[open] .pm{background:var(--btn)}
+details[open] .pm::after{transform:rotate(0)}
+.ans p{margin:0 0 28px;max-width:62ch;color:#d0d0d0}
+.m details[open] .ans{animation:ans .6s var(--ease)}
+@keyframes ans{from{opacity:0;transform:translateY(-8px)}}
+.gets{list-style:none;margin:0 0 40px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.gets li{padding:10px 16px;border:1px solid rgba(255,255,255,.4);font-size:15px;font-weight:500;background:rgba(0,0,0,.25)}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+.tel{font-weight:600;font-size:18px;text-underline-offset:6px}
+footer{padding:80px 0 40px}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;align-items:start}
+footer address{font-style:normal;margin-top:22px;line-height:1.7;color:#bdbdbd}
+footer nav{display:flex;flex-direction:column;gap:10px;margin:0;font-size:14.5px}
+footer nav h2{margin:0 0 8px;font:600 13px/1 "Hanken Grotesk",sans-serif;color:#fff;letter-spacing:.06em}
+footer nav a{color:#bdbdbd}
+.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+@media (max-width:1180px){header nav{display:none}header .wrap{justify-content:space-between}}
+@media (max-width:1100px){.inds,.shelf.four{grid-template-columns:repeat(2,minmax(0,1fr))}.chain span{display:none}}
+@media (max-width:900px){
+  .chain{padding-left:0;gap:8px}.chain b{font-size:13px}
+  .trust,.faq .wrap{grid-template-columns:1fr;gap:40px}
+  .hublist{grid-template-columns:1fr;gap:32px}.region:first-child ul{columns:1}
+  .shelf.two{grid-template-columns:1fr}.shelf.two .tile.light{flex-direction:column}
+  .models{grid-template-columns:1fr;gap:4px}
+  .map .labels text{font-size:26px}.map .regions{display:none}
+  footer .wrap{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}
+}
+@media (max-width:600px){.inds,.shelf.four{grid-template-columns:1fr}.chain .gap{min-width:10px}.tile{min-height:0}.tile .frame{min-height:260px}}
+
+.locgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:64px;align-items:center}
+.globebox{position:relative;aspect-ratio:1;width:100%;max-width:720px;justify-self:center}
+.globe{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.globe:active{cursor:grabbing}
+.hint{position:absolute;left:0;right:0;bottom:-8px;margin:0;text-align:center;font-size:13px;color:#7e93a8}
+.locgrid .hublist{margin-top:0;grid-template-columns:1fr;gap:28px}
+.locgrid .region:first-child ul{columns:1}
+.m .globebox{opacity:0;transform:scale(.92);transition:opacity 1.2s var(--ease),transform 1.6s var(--ease)}
+.m .globebox.in{opacity:1;transform:none}
+@media (max-width:900px){.locgrid{grid-template-columns:1fr;gap:40px}}
+
+.btn.solid{background:var(--btn);color:#fff}
+.btn.solid:hover{background:#0a5fb5}
+.btn.solid .arrow{background:#002142}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn.line:hover{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1.5px #fff}
+.btn.sm{padding:11px 18px;font-size:14.5px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.hero-ctas .btn{padding:17px 22px;font-size:16px}
+.side .note{margin-top:18px}
+
+/* handoff cards: hover */
+.card{position:relative;overflow:hidden;cursor:default}
+.card>*{position:relative;z-index:1}
+.card::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .45s var(--ease);
+  background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.13),transparent 65%)}
+.c2::before{background:radial-gradient(380px circle at var(--x,50%) var(--y,50%),rgba(15,116,218,.14),transparent 65%)}
+.card:hover::before{opacity:1}
+.card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;z-index:1;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.c3::after{background:#fff}.c1::after,.c4::after{background:var(--blue)}.c2::after{background:var(--btn)}
+.card:hover::after{transform:none}
+.route{display:inline-flex;align-items:center;gap:10px}
+.brk{position:relative;display:inline-block;width:22px;height:2px;transition:width .55s var(--ease)}
+.brk b{position:absolute;top:0;width:50%;height:2px;background:currentColor;transition:transform .55s var(--ease)}
+.brk b:first-child{left:0}.brk b:last-child{right:0}
+.brk b:last-child::after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);box-sizing:border-box}
+.card:hover .brk{width:54px}
+.card:hover .brk b:first-child{transform:translateX(-3px)}
+.card:hover .brk b:last-child{transform:translateX(3px)}
+.card h3{transition:transform .55s var(--ease)}
+.card p{transition:transform .55s var(--ease),opacity .45s}
+.card:hover h3{transform:translateY(-4px)}
+.card:hover p{transform:translateY(-4px)}
+.m .card.done{transition:transform .5s var(--ease),opacity .4s,filter .4s;transition-delay:0s}
+.m .card.done:hover{transform:translateY(-8px)}
+.m .grid:hover .card.done:not(:hover){opacity:.45;filter:saturate(.6)}
+@media (hover:none){.card::before,.card::after{display:none}}
+/* ===== motion system (only when html.m is set: JS on, motion allowed) ===== */
+header{transition:transform .5s var(--ease)}
+.m header.hide{transform:translateY(-100%)}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(var(--sp,0))}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block}
+.m .split .w>span{transform:translateY(105%) rotate(4deg);transform-origin:0 100%;transition:transform 1.1s var(--ease);transition-delay:calc(var(--i) * 45ms + var(--d,0ms))}
+.m .split.in .w>span{transform:none}
+.m [data-rv]{opacity:0;transform:translateY(48px);filter:blur(8px);transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter 1s var(--ease);transition-delay:var(--d,0ms)}
+.m [data-rv].in{opacity:1;transform:none;filter:none}
+.m .hero canvas{opacity:0;transition:opacity 2.4s ease .2s}
+.m .hero.on canvas{opacity:1}
+.m .side .dash{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) .9s}
+.m .hero.on .side .dash{transform:none}
+.m .draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s var(--ease);transition-delay:calc(var(--d,0ms) + 400ms)}
+.m .in .draw{stroke-dashoffset:0}
+.m .card .x{opacity:0;transform:scale(.3);transform-origin:201px 74px;transition:opacity .4s,transform .6s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--d,0ms) + 1.4s)}
+.m .card.in .x{opacity:1;transform:none}
+.m .vis{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1)}
+.m .vis.in{clip-path:inset(0 0 0 0)}
+.m .vis img,.m .vis .panel>*{transform:scale(1.18);transition:transform 1.8s var(--ease)}
+.m .vis.in img,.m .vis.in .panel>*{transform:none}
+.m .chips span{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .6s var(--ease);transition-delay:calc(700ms + var(--i) * 60ms)}
+.m .vis.in .chips span{opacity:1;transform:none}
+.m .tiers div{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .7s var(--ease);transition-delay:calc(800ms + var(--i) * 120ms)}
+.m .vis.in .tiers div{opacity:1;transform:none}
+.stage h3{transition:color .5s}
+.stage.cur h3{color:var(--blue)}
+.proof{clip-path:inset(var(--pi,0%) var(--pi,0%) 0 var(--pi,0%) round var(--pr,0px))}
+.cta-band img{transform:translateY(var(--py,0px)) scale(1.15)}
+.btn{transform:translate(var(--mx,0px),var(--my,0px));transition:transform .4s var(--ease),background .3s var(--ease)}
+.cursor{position:fixed;left:0;top:0;z-index:50;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;pointer-events:none;transform:translate(var(--cx,-200px),var(--cy,-200px)) scale(var(--cs,0));transition:transform .35s var(--ease)}
+.facts b{font-variant-numeric:tabular-nums}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;white-space:nowrap}
+.marquee div{display:inline-flex;gap:56px;padding-right:56px;font:500 clamp(28px,3vw,44px)/1 "Hanken Grotesk",sans-serif;letter-spacing:-.01em;color:#7a7a7a;transform:translateX(var(--mq,0px))}
+.marquee b{color:#fff;font-weight:500}
+.marquee i{font-style:normal;color:var(--blue)}
+.card svg text{font:500 10.5px "Hanken Grotesk",sans-serif}
+.card svg text.s,.card svg .s text{font-size:9.5px;font-weight:600;letter-spacing:.02em}
+.card .mv{visibility:hidden}
+.m .card.in .mv{visibility:visible}
+.m .card .t{opacity:0;transition:opacity .8s var(--ease);transition-delay:calc(var(--d,0ms) + 1.1s)}
+.m .card.in .t{opacity:1}
+.m .card .pop{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .3s;transition-delay:calc(var(--d,0ms) + 1.5s + var(--j) * 220ms)}
+.m .card.in .pop{opacity:1;transform:none}
+.card .gap{stroke-dasharray:0 100}
+.m .card.in .gap{animation:gap 3.2s var(--ease) 2s infinite alternate}
+@keyframes gap{0%,20%{stroke-dasharray:0 100}80%,100%{stroke-dasharray:16 84}}
+@media (prefers-reduced-motion:reduce){.card .gap{stroke-dasharray:16 84}}
+.card svg{overflow:visible}
+@media (hover:none){.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .proof{clip-path:none}.cursor{display:none}
+  *{transition:none!important;scroll-behavior:auto!important}
+  .people figure{clip-path:none}.people img{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arr" viewBox="0 0 12 12"><path d="M4 2l4 4-4 4" fill="none" stroke="#fff" stroke-width="1.8"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://selisegroup.com/"><img src="assets/logo-white.svg" alt="SELISE digital platforms" width="113" height="48"></a>
+    <nav aria-label="Primary">
+      <a href="#gaps">The problem</a>
+      <a href="#services">Services</a>
+      <a href="#why">Why SELISE</a>
+      <a href="#industries">Industries</a>
+      <a href="#products">Products</a>
+      <a href="https://selisegroup.com/insights/">Insights</a>
+      <a href="https://selisegroup.com/about-us/">About</a>
+    </nav>
+    <a class="btn solid sm" href="https://selisegroup.com/contact-us/#contact-us">Book a free review</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="h1">
+    <canvas class="wave" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1 id="h1">Five vendors. Five contracts. <em>Nobody owns the outcome.</em></h1>
+      <div class="side">
+        <span class="dash" aria-hidden="true"></span>
+        <p>A consultancy designs the system, one vendor builds it, an integrator connects it, an MSP runs it and a security firm monitors it. Cost, delay and risk collect in the handoffs. SELISE Group AG in Zürich takes all five stages under one contract.</p>
+        <div class="hero-ctas"><a class="btn solid" href="https://selisegroup.com/contact-us/#contact-us">Book a free review <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a><a class="btn line" href="#gaps">See the four handoffs</a></div>
+        <p class="note">Free. Our architects map your vendors, contracts and handoffs and show you where your delivery chain leaks.</p>
+      </div>
+    </div>
+    <button class="pause" type="button" aria-label="Pause background animation" aria-pressed="false">
+      <svg viewBox="0 0 10 10" aria-hidden="true"><path class="ico" d="M1 0h3v10H1zM6 0h3v10H6z" fill="#fff"/></svg>
+    </button>
+  </section>
+
+  <section class="people" aria-labelledby="people-h">
+    <figure>
+      <img src="assets/contact-us-main.webp" alt="Three SELISE colleagues reviewing work on a laptop outside the Zürich office" width="2160" height="1974" loading="lazy">
+    </figure>
+    <div class="cap"><div class="wrap">
+      <h2 id="people-h">750 people. Eight delivery hubs. One contract partner in Zürich.</h2>
+      <p>The same teams design, build, connect, run and protect what you rely on, so nobody hands your system to a stranger at go-live.</p>
+    </div></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div><span>Design</span><i>/</i><span>Build</span><i>/</i><span>Connect</span><i>/</i><span>Run</span><i>/</i><span>Protect</span><i>/</i><b>One contract</b><i>/</i><span>Design</span><i>/</i><span>Build</span><i>/</i><span>Connect</span><i>/</i><span>Run</span><i>/</i><span>Protect</span><i>/</i><b>One contract</b><i>/</i><span>Design</span><i>/</i><span>Build</span><i>/</i><span>Connect</span><i>/</i><span>Run</span><i>/</i><span>Protect</span><i>/</i><b>One contract</b><i>/</i><span>Design</span><i>/</i><span>Build</span><i>/</i><span>Connect</span><i>/</i><span>Run</span><i>/</i><span>Protect</span><i>/</i><b>One contract</b><i>/</i></div></div>
+
+  <section class="gaps" id="gaps" aria-labelledby="gaps-h">
+    <div class="wrap">
+      <h2 id="gaps-h">Most delivery problems start where one contract ends and the next begins.</h2>
+      <div class="grid">
+        <article class="card c1"><span class="route"><span>Build</span><i class="brk" aria-hidden="true"><b></b><b></b></i><span class="sr"> to </span><span>Connect</span></span><h3>Orders stop syncing between SAP and the new application</h3><p>The build vendor owns the application up to its API, the integrator owns the middleware, the SAP team owns SAP. Each has logs proving their part works, so the business re-keys orders by hand.</p></article>
+        <article class="card c2"><span class="route"><span>Build</span><i class="brk" aria-hidden="true"><b></b><b></b></i><span class="sr"> to </span><span>Run</span></span><h3>An L3 ticket goes back to a vendor whose contract has ended</h3><p>The MSP took over at go-live. The defect needs a code change, which now takes a change request and a new purchase order with the original build team.</p></article>
+        <article class="card c3"><span class="route"><span>Build</span><i class="brk" aria-hidden="true"><b></b><b></b></i><span class="sr"> to </span><span>Protect</span></span><h3>Pen test findings reopen a closed project</h3><p>The test ran after release, so every fix needs a new contract.</p></article>
+        <article class="card c4"><span class="route"><span>Pilot</span><i class="brk" aria-hidden="true"><b></b><b></b></i><span class="sr"> to </span><span>Production</span></span><h3>The AI pilot never leaves the sandbox</h3><p>Production needs integration, data access, operations and a security sign-off. Those sit in four contracts, and none of them covers the move.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="life" id="services" aria-labelledby="life-h">
+    <div class="wrap">
+      <div class="pin">
+        <h2 id="life-h">One Swiss contract for the whole lifecycle</h2>
+        <p class="lead">SELISE designs, builds, connects, runs and protects your software. Your contract partner is SELISE Group AG in Zürich. You can hire us for a single stage, such as integration or the SOC, and add others later. Outcome-based pricing is available.</p>
+        <ol class="steps" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <div class="stepnames" aria-hidden="true"><span>Design</span><span>Build</span><span>Connect</span><span>Run</span><span>Protect</span><span>Staff</span></div>
+      </div>
+      <div class="stages">
+        <article class="stage">
+          <div class="vis"><img src="assets/industry-global.webp" alt="A team working through a plan around a meeting table" loading="lazy"></div>
+          <h3>Design</h3>
+          <p>IT strategy and roadmaps, AI readiness assessments, UX research and prototyping in our Total Experience Lab, and enterprise architecture with compliance and security built in.</p>
+          <div class="links"><a class="go" href="https://selisegroup.com/consulting/"><span>IT consulting</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a><a class="go" href="https://selisegroup.com/user-experience/"><span>UX research and design</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>
+        </article>
+        <article class="stage">
+          <div class="vis white"><img src="assets/Timeline.webp" alt="The SELISE Mad-P delivery pipeline: ten agents from BRD to release gate, with the final release decision left to the human team" loading="lazy"></div>
+          <h3>Build</h3>
+          <p>We build compliant web and mobile applications on SELISE Blocks, our open-source enterprise backend as a service. Coding runs through <a href="https://selisegroup.com/selise-mad-p-the-machine-that-builds-the-machine/">SELISE Mad-P</a>, which puts up to 10 monitored coding agents next to our engineers. Engineers decide what gets released.</p>
+          <ul class="ticks"><li>Identity, data, workflows, AI agents, deployment and monitoring ready from day one</li><li>SAST and SCA scans on every build</li></ul>
+          <p class="aside">Also built on non-Blocks tech stacks when required.</p>
+          <div class="links"><a class="go" href="https://seliseblocks.com/"><span>Explore SELISE Blocks</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>
+        </article>
+        <article class="stage">
+          <div class="vis"><div class="panel paper"><div class="big">System integration with the platforms you already run.</div><div class="chips"><span>Microsoft 365</span><span>Azure</span><span>Dynamics 365</span><span>SAP</span><span>Salesforce</span><span>HubSpot</span><span>ServiceNow</span><span>Avaloq</span><span>Temenos</span></div></div></div>
+          <h3>Connect</h3>
+          <ul class="ticks"><li>Microsoft 365, Azure, Dynamics 365 and SAP</li><li>Salesforce, HubSpot and ServiceNow</li><li>Core banking and insurance platforms, including Avaloq and Temenos</li></ul>
+          <div class="links"><a class="go" href="https://selisegroup.com/application-development/"><span>Integration services</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>
+        </article>
+        <article class="stage">
+          <div class="vis"><div class="panel blue"><div class="big">24/7 IT service desk under ITIL 4</div><div class="tiers"><div><b>L1–L3</b>one desk</div><div><b>EN · DE</b>languages</div><div><b>SLA</b>in the contract</div></div></div></div>
+          <h3>Run</h3>
+          <p>A 24/7 IT service desk under ITIL 4, L1 to L3, in English and German, with contractual SLAs. If we built the software, L3 tickets go to the team that wrote the code. An optional AI L1 agent handles triage, guided fixes and ticket creation. As BPO we also run back office, contact center, accounting and finance.</p>
+          <div class="links"><a class="go" href="https://selisegroup.com/it-operations/"><span>Managed IT operations</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a><a class="go" href="https://selisegroup.com/staff-augmentation/"><span>BPO services</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>
+        </article>
+        <article class="stage">
+          <div class="vis"><div class="panel dark"><div class="big">Our own Security Operations Center on Microsoft Sentinel</div><div class="chips"><span>24/7 monitoring</span><span>Threat detection</span><span>OWASP</span><span>MITRE ATT&amp;CK</span><span>PTES</span></div></div></div>
+          <h3>Protect</h3>
+          <p>SOC as a service from our own Security Operations Center on Microsoft Sentinel, with 24/7 monitoring, threat detection, escalation and regular reports.</p>
+          <ul class="ticks"><li>Penetration testing of applications, APIs, networks and cloud, following OWASP, MITRE ATT&amp;CK and PTES</li></ul>
+          <div class="links"><a class="go" href="https://selisegroup.com/it-security-services/"><span>Managed security services</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a><a class="go" href="https://selisegroup.com/it-security-services/penetration-testing/"><span>Penetration testing</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>
+        </article>
+        <article class="stage">
+          <div class="vis"><div class="panel staff"><div class="big">Engineers or whole teams from our 8 hubs</div><dl class="models"><div><dt>Direct staffing</dt><dd>specialists join your team, under your control</dd></div><div><dt>Managed Delivery Center</dt><dd>a long-term team under your brand</dd></div><div><dt>Squads</dt><dd>cross-functional teams for a project</dd></div></dl></div></div>
+          <h3>Staff <small>at any stage</small></h3>
+          <p>Hire engineers or whole teams from our 8 hubs. We handle recruitment, retention and local legal requirements.</p>
+          <div class="links"><a class="go" href="https://selisegroup.com/staff-augmentation/"><span>Dedicated development teams</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="why-h">
+    <div class="wrap">
+      <h2 id="why-h">SELISE has built and run enterprise software and processes since 2011.</h2>
+      <div class="facts">
+        <div><b>15 years</b><span>in business, since 2011</span></div>
+        <div><b>750</b><span>employees</span></div>
+        <div><b>200+</b><span>clients</span></div>
+        <div><b>8</b><span>delivery hubs</span></div>
+      </div>
+      <div class="trust">
+        <p class="big">SELISE Blocks, the backend we build on, is open source. Your code stays yours.</p>
+        <ul><li>ISO 27001 and ISO 9001:2015 certified</li><li>Microsoft Solutions Partner (Digital &amp; App Innovation, Azure)</li><li>24/7 support in English and German</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" id="industries" aria-labelledby="ind-h">
+    <div class="wrap">
+      <h2 id="ind-h">Industries and clients</h2>
+      <div class="cols">
+        <div class="feature"><img src="assets/Markel-banner.webp" alt="Markel and SELISE digital platforms" loading="lazy"></div>
+        <div class="feature-tx">
+          <h3>Markel launched a platform with SELISE for creating, approving and managing construction guarantees.</h3>
+          <a class="go" href="https://selisegroup.com/insurance-banking/"><span>Insurance &amp; banking</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a>
+        </div>
+      </div>
+      <div class="inds"><article class="ind"><h3>Telecom &amp; Technology</h3><p>Sunrise has worked with SELISE since 2018.</p><ul class="logos"><li><img src="assets/logos/sunrise.svg" alt="Sunrise" loading="lazy"></li><li><img src="assets/logos/deutsche-telekom.svg" alt="Deutsche Telekom" loading="lazy"></li></ul><a class="go" href="https://selisegroup.com/telecommunications/"><span>Telecom &amp; technology</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></article><article class="ind"><h3>Insurance &amp; Banking</h3><ul class="logos"><li><img src="assets/logos/raiffeisen.svg" alt="Raiffeisen" loading="lazy"></li><li><img src="assets/logos/markel.svg" alt="Markel" loading="lazy"></li></ul><a class="go" href="https://selisegroup.com/insurance-banking/"><span>Insurance &amp; banking</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></article><article class="ind"><h3>Manufacturing &amp; Engineering</h3><ul class="logos"><li><img src="assets/logos/mermec.svg" alt="Mermec" loading="lazy"></li><li><img src="assets/logos/amberg-group.svg" alt="Amberg Group" loading="lazy"></li></ul><a class="go" href="https://selisegroup.com/manufacturing-engineering/"><span>Manufacturing &amp; engineering</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></article><article class="ind"><h3>Retail &amp; Services</h3><ul class="logos"><li><img src="assets/logos/subway.svg" alt="Subway" loading="lazy"></li><li><img src="assets/logos/laax.svg" alt="LAAX" loading="lazy"></li></ul><a class="go" href="https://selisegroup.com/retail-industry/"><span>Retail &amp; services</span><i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a></article></div>
+    </div>
+  </section>
+
+  <section class="locations" aria-labelledby="loc-h">
+    <div class="wrap">
+      <h2 id="loc-h">Our teams work from 8 hubs in Europe, the Middle East and South Asia.</h2>
+      <div class="locgrid">
+        <div class="mapbox globebox">
+          <canvas class="globe" role="img" aria-label="Globe showing SELISE's 8 delivery hubs: Zürich, Berlin, Prizren and Chernivtsi in Europe; Dubai in the Middle East; Kathmandu, Thimphu and Dhaka in South Asia, linked to Zürich."></canvas>
+          <p class="hint" aria-hidden="true">Drag to turn the globe</p>
+        </div>
+        <div class="hublist"><div class="region"><h3>Europe</h3><ul><li data-hub="Zürich" tabindex="0"><b>Zürich <span>(CH)</span></b><p>Headquarters, leadership, strategic advisory, consulting and solution architecture</p></li><li data-hub="Berlin" tabindex="0"><b>Berlin <span>(DE)</span></b><p>Consulting-led digital transformation for DACH clients, enterprise platform consulting, regional compliance</p></li><li data-hub="Prizren" tabindex="0"><b>Prizren <span>(XK)</span></b><p>Nearshore engineering, DevOps and multilingual remote support in the Central European time zone</p></li><li data-hub="Chernivtsi" tabindex="0"><b>Chernivtsi <span>(UA)</span></b><p>Fintech delivery: secure, regulated banking and insurance platforms</p></li></ul></div><div class="region"><h3>Middle East</h3><ul><li data-hub="Dubai" tabindex="0"><b>Dubai <span>(UAE)</span></b><p>Global coordination, regional consulting and client relationships</p></li></ul></div><div class="region"><h3>South Asia</h3><ul><li data-hub="Kathmandu" tabindex="0"><b>Kathmandu <span>(NP)</span></b><p>Engineering, digital product development and agile software development</p></li><li data-hub="Thimphu" tabindex="0"><b>Thimphu <span>(BT)</span></b><p>Telecom &amp; Technology Engineering</p></li><li data-hub="Dhaka" tabindex="0"><b>Dhaka <span>(BD)</span></b><p>Flagship engineering and innovation hub, full-lifecycle software delivery</p></li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products" aria-labelledby="prod-h">
+    <div class="wrap">
+      <h2 id="prod-h">We also build and run our own products.</h2>
+      <div class="pgroup"><h3>Our platform</h3><div class="shelf two">
+          <a class="tile" href="https://seliseblocks.com/"><div class="frame"><img src="assets/blocks-image.webp" alt="" loading="lazy" style="object-position:50% 38%"></div><div class="tx"><h4>SELISE Blocks</h4><p>Open-source enterprise backend as a service: identity, data, storage, localization, workflows, AI agents, deployment and monitoring behind one API.</p><span class="dom">seliseblocks.com <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></span></div></a>
+          <a class="tile" href="https://seliseblocks.com/services/studio"><div class="frame"><img src="assets/SELISE-blocks-1.webp" alt="" loading="lazy"></div><div class="tx"><h4>Blocks Studio <em class="ai">AI</em></h4><p>Describe an app or report in chat; a build agent creates it on your Blocks project with your existing data, users and access rules. In early access.</p><span class="dom">seliseblocks.com/services/studio <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></span></div></a>
+        </div></div>
+        <div class="pgroup"><h3>Products we run</h3><div class="shelf four">
+          <a class="tile" href="https://selisesignature.com/"><div class="frame"><img src="assets/add-recepients-1.webp" alt="" loading="lazy"></div><div class="tx"><h4>SELISE Signature</h4><p>E-signatures at SES, AES and QES level, aligned with eIDAS and ZertES, with data in Swiss and EU data centers.</p><span class="dom">selisesignature.com <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></span></div></a>
+          <a class="tile" href="https://ordermonkey.com/"><div class="frame"><img src="assets/product-2-3.webp" alt="" loading="lazy"></div><div class="tx"><h4>ORDERMONKEY (OMK)</h4><p>Self-ordering for hospitality: kiosks, QR table ordering, web shops and payments, integrated with leading POS providers.</p><span class="dom">ordermonkey.com <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></span></div></a>
+          <a class="tile" href="https://amlora.ch/"><div class="frame"><img src="assets/AMLORA.webp" alt="" loading="lazy"></div><div class="tx"><h4>AMLORA</h4><p>Swiss AML due diligence for lawyers, trustees, real estate agents and other advisors, from risk screening to traceable documentation.</p><span class="dom">amlora.ch <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></span></div></a>
+          <a class="tile" href="https://klax-ai.com/"><div class="frame"><img src="assets/Klax.webp" alt="" loading="lazy"></div><div class="tx"><h4>Klax! <em class="ai">AI</em></h4><p>AI agents without technical setup. Connect Outlook, SharePoint, HubSpot or Slack, choose your models, deploy.</p><span class="dom">klax-ai.com <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></span></div></a>
+        </div></div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions CIOs ask us</h2>
+      <div class="qs"><details><summary><span>What happens in the free review?</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>Our architects map your vendors, contracts and handoffs against your current architecture, check how ready your systems and data are for AI, and give you a prioritized roadmap. There is no fee.</p></div></details><details><summary><span>Do we have to replace all our vendors at once?</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>No. You can hire us for one stage, for example system integration, IT operations or the SOC.</p></div></details><details><summary><span>Who is our contract partner, and where does the work happen?</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>SELISE Group AG in Zürich, certified to ISO 27001 and ISO 9001:2015. The teams work from our 8 hubs in Europe, the Middle East and South Asia.</p></div></details><details><summary><span>Where does AI come in?</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>In all five stages. Agents draft requirements, write and test code and check compliance; our engineers review the work. The Build stage above has the details.</p></div></details><details><summary><span>Do you have to build on SELISE Blocks?</span><i class="pm" aria-hidden="true"></i></summary><div class="ans"><p>No. Blocks is our default because it is open source and ships identity, data, workflows and monitoring from day one. We also build on other stacks when required.</p></div></details></div>
+    </div>
+  </section>
+
+  <section class="cta-band" aria-labelledby="cta-h">
+    <img src="assets/Cover.webp" alt="" loading="lazy">
+    <div class="wrap">
+      <h2 id="cta-h">Bring your vendor list and your architecture to a free review.</h2>
+      <p>Our architects show you where the handoffs break and which gaps to close first.</p>
+      <ul class="gets"><li>Vendors, contracts and handoffs</li><li>AI readiness</li><li>A prioritized roadmap</li></ul>
+      <div class="ctas"><a class="btn" href="https://selisegroup.com/contact-us/#contact-us">Map where your delivery chain leaks <i class="arrow" aria-hidden="true"><svg><use href="#arr"/></svg></i></a><a class="tel" href="tel:+41448058044">+41 44 805 8044</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">
+      <img src="assets/logo-white.svg" alt="SELISE digital platforms" width="113" height="48">
+      <address>SELISE Group AG<br>The Circle 37, 8058 Zürich-Flughafen, Switzerland<br><a href="tel:+41448058044">+41 44 805 8044</a></address>
+    </div>
+    <nav aria-label="Services"><h2>Services</h2><a href="https://selisegroup.com/consulting/">Consulting</a><a href="https://selisegroup.com/user-experience/">User experience</a><a href="https://selisegroup.com/application-development/">Application development</a><a href="https://selisegroup.com/staff-augmentation/">Staff augmentation &amp; BPO</a><a href="https://selisegroup.com/it-operations/">IT operations</a><a href="https://selisegroup.com/it-security-services/">IT security</a></nav>
+    <nav aria-label="Products"><h2>Products</h2><a href="https://seliseblocks.com/">SELISE Blocks</a><a href="https://seliseblocks.com/services/studio">Blocks Studio</a><a href="https://selisesignature.com/">SELISE Signature</a><a href="https://ordermonkey.com/">ORDERMONKEY</a><a href="https://amlora.ch/">AMLORA</a><a href="https://klax-ai.com/">Klax!</a></nav>
+    <nav aria-label="Company"><h2>Company</h2><a href="https://selisegroup.com/about-us/">About us</a><a href="https://selisegroup.com/management-team">Management team</a><a href="https://selisegroup.com/insights/">Insights</a><a href="https://selisegroup.com/about-us/#selise-career">Careers</a><a href="https://selisegroup.com/contact-us/">Contact</a></nav>
+    <div class="legal"><span>© 2026 SELISE Group. All rights reserved.</span><a href="https://selisegroup.com/impressum/">Impressum</a><a href="https://selisegroup.com/privacy-policy/">Privacy policy</a><a href="https://www.linkedin.com/company/selise/">LinkedIn</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const VS = `attribute vec2 position;uniform mat4 projection;uniform float time;uniform float canvasWidth;uniform float canvasHeight;varying vec3 fragColor;varying float circleRadius;
+  void main(){float posX=position.x;float posY=position.y;
+  float phase=0.005*(0.9*(canvasWidth-posX)+1.1*posY+500.0*sin(0.002*posY))-time;
+  float offsetY=100.0*sin(phase)+50.0*sin(0.007*(0.3*posX+1.5*posY)+0.4*time)+30.0*sin(0.0105*(1.5*(canvasWidth-posX)+0.2*posY)-0.7*time);
+  float circleScale=180.0*pow(max(0.0,sin(phase)),2.5);
+  float screenX=posX+10.0*sin(phase)-circleScale;float screenY=posY+offsetY+0.5*circleScale;
+  gl_Position=projection*vec4(screenX,screenY,0.0,1.0);gl_PointSize=3.0*DPR;
+  float colorValue=150.0+0.58*offsetY;fragColor=vec3(0.0,floor(colorValue/2.0)/255.0,floor(colorValue)/255.0);circleRadius=1.5;}`;
+  const FS = `precision mediump float;varying vec3 fragColor;varying float circleRadius;
+  void main(){vec2 c=vec2(0.5,0.5);float d=distance(gl_PointCoord,c)*3.0;float a=smoothstep(circleRadius+0.5,circleRadius-0.5,d);if(a<0.01)discard;gl_FragColor=vec4(fragColor,a);}`;
+
+  function wave(canvas){
+    const host = canvas.parentElement;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!gl) { host.style.background = '#00172e'; return { play(){}, pause(){} }; }
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, VS.replace('3.0*DPR', (3*dpr).toFixed(1))));
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(p); gl.useProgram(p);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE); gl.clearColor(0,0,0,1);
+    const buf = gl.createBuffer(); const pos = gl.getAttribLocation(p, 'position');
+    const U = n => gl.getUniformLocation(p, n);
+    let w = 0, h = 0, n = 0, t = 0, raf = 0, running = false, visible = true, wanted = !reduce;
+    function resize(){
+      w = host.offsetWidth; h = host.offsetHeight; if (!w || !h) return;
+      canvas.width = w * dpr; canvas.height = h * dpr; gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniformMatrix4fv(U('projection'), false, [2/w,0,0,0, 0,-2/h,0,0, 0,0,-1,0, -1,1,0,1]);
+      const pts = [];
+      for (let y = -40; y < h + 40; y += 20) for (let x = -40; x < w + 40; x += 20) pts.push(x + (w % 20) / 2, y + (h % 20) / 2);
+      n = pts.length / 2;
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pts), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(U('canvasWidth'), w); gl.uniform1f(U('canvasHeight'), h);
+      draw();
+    }
+    function draw(){ gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(U('time'), t); gl.drawArrays(gl.POINTS, 0, n); }
+    function loop(){ if (!running) return; t += 0.004; draw(); raf = requestAnimationFrame(loop); }
+    function sync(){ const go = wanted && visible; if (go && !running) { running = true; loop(); } else if (!go) { running = false; cancelAnimationFrame(raf); } }
+    new ResizeObserver(resize).observe(host);
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }).observe(canvas);
+    resize();
+    return { play(){ wanted = true; sync(); }, pause(){ wanted = false; sync(); } };
+  }
+
+  const w = wave(document.querySelector('.hero canvas'));
+  const pb = document.querySelector('.pause');
+  const setBtn = playing => {
+    pb.setAttribute('aria-pressed', String(!playing));
+    pb.setAttribute('aria-label', playing ? 'Pause background animation' : 'Play background animation');
+    pb.querySelector('.ico').setAttribute('d', playing ? 'M1 0h3v10H1zM6 0h3v10H6z' : 'M1 0l9 5-9 5z');
+  };
+  let playing = !reduce; setBtn(playing);
+  pb.addEventListener('click', () => { playing = !playing; playing ? w.play() : w.pause(); setBtn(playing); });
+
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const motion = document.documentElement.classList.contains('m');
+
+  /* ---- split headings into masked words ---- */
+  function split(el, delay = 0){
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', i++);
+          w.append(s); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) walk(n);
+    });
+    el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+    walk(el);
+    $$('.w', el).forEach(w => w.setAttribute('aria-hidden', 'true'));
+    el.classList.add('split'); el.style.setProperty('--d', delay + 'ms');
+  }
+
+  /* ---- reveal on enter ---- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -12% 0px' });
+  const watch = (els, step = 0, base = 0) => els.forEach((el, i) => {
+    if (!el.classList.contains('split') && !el.classList.contains('vis')) el.setAttribute('data-rv', '');
+    el.style.setProperty('--d', (base + i * step) + 'ms'); io.observe(el);
+  });
+
+  if (motion) {
+    /* hero: on load */
+    split($('.hero h1'), 150);
+    $$('.side > p, .side > .hero-ctas').forEach((el, i) => { el.setAttribute('data-rv', ''); el.style.setProperty('--d', (1000 + i * 120) + 'ms'); });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      $('.hero').classList.add('on'); $('.hero h1').classList.add('in'); $$('.side [data-rv]').forEach(e => e.classList.add('in'));
+    }));
+    /* section headings */
+    $$('main h2').forEach(h => { split(h); io.observe(h); });
+    watch($$('.people p, .life .lead, .life .steps, .life .stepnames'), 90);
+    /* handoff cards: stagger, then their diagrams draw */
+    watch($$('.card'), 120);
+    $$('.card').forEach(c => c.addEventListener('transitionend', e => { if (e.target === c && e.propertyName === 'transform' && c.classList.contains('in')) c.classList.add('done'); }));
+    $$('.card').forEach(c => c.addEventListener('pointerenter', () => { if (c.classList.contains('in')) c.classList.add('done'); }));
+    /* stages: wipe the visual, then the text */
+    $$('.vis').forEach(v => { $$('.chips span, .tiers div', v).forEach((c, i) => c.style.setProperty('--i', i)); io.observe(v); });
+    $$('.stage').forEach(s => watch($$('h3, p, .go', s), 90, 250));
+    $$('.stage').forEach(s => watch($$('.ticks, .aside, .links', s), 90, 450));
+    watch($$('.facts div'), 100);
+    watch($$('.trust > *'), 120);
+    watch($$('.proof .feature, .feature-tx'), 120);
+    watch($$('.ind'), 110);
+    io.observe($('.mapbox'));
+    watch($$('.region'), 120);
+    $$('.pgroup').forEach(g => watch($$('.tile', g), 110));
+    watch($$('details'), 70);
+    watch($$('.cta-band p, .gets, .ctas'), 120, 300);
+    watch($$('footer .wrap > *'), 60);
+  }
+
+  /* ---- optical sizing: every logo gets the same visual area ---- */
+  const sizeLogo = img => { const a = img.naturalWidth / img.naturalHeight; if (!a) return;
+    const A = innerWidth < 600 ? 2200 : 3000; img.style.width = Math.min(150, Math.sqrt(A * a)).toFixed(0) + 'px'; };
+  $$('.logos img').forEach(img => img.complete ? sizeLogo(img) : img.addEventListener('load', () => sizeLogo(img)));
+
+  /* ---- facts count up ---- */
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const b = e.target, txt = b.textContent, end = parseInt(txt, 10), suf = txt.replace(/^\d+/, '');
+    const from = end > 1900 ? 1990 : 0, t0 = performance.now(), dur = 1600;
+    const tick = now => { const k = clamp((now - t0) / dur); const v = Math.round(from + (end - from) * (1 - Math.pow(1 - k, 4)));
+      b.textContent = v + suf; if (k < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }), { threshold: .6 });
+  if (motion) $$('.facts b').forEach(b => cio.observe(b));
+
+  /* ---- custom cursor over product shelf ---- */
+  const cur = document.createElement('div'); cur.className = 'cursor'; cur.setAttribute('aria-hidden', 'true'); cur.textContent = 'Open';
+  if (motion) document.body.append(cur);
+  addEventListener('pointermove', e => { cur.style.setProperty('--cx', e.clientX + 'px'); cur.style.setProperty('--cy', e.clientY + 'px'); }, { passive: true });
+  $$('.tile').forEach(a => {
+    const f = a;
+    a.addEventListener('pointerenter', () => { cur.style.setProperty('--cs', 1); a.style.cursor = 'none'; });
+    a.addEventListener('pointerleave', () => { cur.style.setProperty('--cs', 0); f.style.setProperty('--rx', '0deg'); f.style.setProperty('--ry', '0deg'); });
+    a.addEventListener('pointermove', e => {
+      if (!motion) return; const r = f.getBoundingClientRect();
+      f.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 10).toFixed(2) + 'deg');
+      f.style.setProperty('--rx', (-((e.clientY - r.top) / r.height - .5) * 10).toFixed(2) + 'deg');
+    });
+  });
+
+
+  /* ---- dotted globe with hubs (canvas, orthographic) ---- */
+  (function globe(){
+    const cv = $('.globe'); if (!cv) return;
+    const box = cv.parentElement, ctx = cv.getContext('2d');
+    const D = Math.PI / 180;
+    const HUBS = [
+      ['Zürich', 47.37, 8.54, 'l'], ['Berlin', 52.52, 13.40, 'r'], ['Prizren', 42.21, 20.74, 'b'], ['Chernivtsi', 48.29, 25.94, 'r'],
+      ['Dubai', 25.20, 55.27, 'b'], ['Kathmandu', 27.72, 85.32, 'l'], ['Thimphu', 27.47, 89.64, 't'], ['Dhaka', 23.81, 90.41, 'b']];
+    const home = HUBS[0];
+    // fibonacci dot shell
+    const N = 2200, shell = [];
+    for (let i = 0; i < N; i++) { const y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963; shell.push([Math.asin(y), Math.atan2(Math.sin(th) * r, Math.cos(th) * r)]); }
+    const vec = (lat, lon) => [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
+    // great-circle arc points with altitude
+    function arcPts(a, b){
+      const A = vec(a[1] * D, a[2] * D), B = vec(b[1] * D, b[2] * D);
+      const om = Math.acos(Math.min(1, A[0]*B[0] + A[1]*B[1] + A[2]*B[2])), pts = [];
+      for (let k = 0; k <= 48; k++) { const t = k / 48, sa = Math.sin((1 - t) * om) / Math.sin(om), sb = Math.sin(t * om) / Math.sin(om);
+        const v = [A[0]*sa + B[0]*sb, A[1]*sa + B[1]*sb, A[2]*sa + B[2]*sb], h = 1 + Math.sin(Math.PI * t) * (.06 + om * .18);
+        pts.push([Math.asin(v[2]), Math.atan2(v[1], v[0]), h]); }
+      return pts;
+    }
+    const arcs = HUBS.slice(1).map(h => arcPts(home, h));
+    let W = 0, R = 0, cx = 0, cy = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+    let lon0 = 50 * D, lat0 = 34 * D, drag = 0, dragLat = 0, t = 0, born = -1, raf = 0, running = false, hot = null;
+    function size(){ W = box.clientWidth; cv.width = W * dpr; cv.height = W * dpr; R = W * .46 * dpr; cx = cy = W * dpr / 2; draw(); }
+    function proj(lat, lon, h = 1){
+      const l = lon - (lon0 + drag), la = lat0 + dragLat;
+      const x = Math.cos(lat) * Math.sin(l), y = Math.cos(la) * Math.sin(lat) - Math.sin(la) * Math.cos(lat) * Math.cos(l),
+            z = Math.sin(la) * Math.sin(lat) + Math.cos(la) * Math.cos(lat) * Math.cos(l);
+      return [cx + R * h * x, cy - R * h * y, z];
+    }
+    function draw(){
+      if (!W) return;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      // sphere body + rim
+      const g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+      g.addColorStop(0, '#0a3a6b'); g.addColorStop(.6, '#04213f'); g.addColorStop(1, '#010f1f');
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = g; ctx.fill();
+      const halo = ctx.createRadialGradient(cx, cy, R * .96, cx, cy, R * 1.12);
+      halo.addColorStop(0, 'rgba(24,139,255,.35)'); halo.addColorStop(1, 'rgba(24,139,255,0)');
+      ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, 7); ctx.fillStyle = halo; ctx.fill();
+      // graticule (like the SELISE mark)
+      ctx.lineWidth = 1 * dpr; ctx.strokeStyle = 'rgba(120,180,255,.16)';
+      const line = (pts) => { ctx.beginPath(); let on = false; pts.forEach(([a, b]) => { const [x, y, z] = proj(a, b); if (z > 0) { on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } else on = false; }); ctx.stroke(); };
+      for (let lo = -180; lo < 180; lo += 20) { const pts = []; for (let la = -90; la <= 90; la += 4) pts.push([la * D, lo * D]); line(pts); }
+      for (let la = -60; la <= 60; la += 20) { const pts = []; for (let lo = -180; lo <= 180; lo += 4) pts.push([la * D, lo * D]); line(pts); }
+      // dot shell
+      for (const [a, b] of shell) { const [x, y, z] = proj(a, b); if (z <= 0) continue;
+        ctx.fillStyle = `rgba(150,200,255,${(.06 + z * .32).toFixed(3)})`; ctx.fillRect(x - dpr * .7, y - dpr * .7, dpr * 1.4, dpr * 1.4); }
+      // arcs
+      const age = born < 0 ? 0 : (reduce ? 99 : t - born);
+      arcs.forEach((pts, i) => {
+        const p = Math.max(0, Math.min(1, (age - .3 - i * .15) / 1.4)); if (!p) return;
+        const n = Math.floor(p * (pts.length - 1));
+        ctx.lineWidth = 1.6 * dpr; ctx.strokeStyle = hot && hot === HUBS[i + 1][0] ? '#7cc0ff' : 'rgba(24,139,255,.85)';
+        ctx.beginPath(); let on = false;
+        for (let k = 0; k <= n; k++) { const [x, y, z] = proj(...pts[k]); if (z > -.15) { on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; } else on = false; }
+        ctx.stroke();
+        if (p === 1 && !reduce) { const k = Math.floor(((t * .35 + i * .13) % 1) * pts.length); const [x, y, z] = proj(...pts[k]);
+          if (z > -.15) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 2.4 * dpr, 0, 7); ctx.fill(); } }
+      });
+      // hubs + labels
+      ctx.font = `500 ${15 * dpr}px "Hanken Grotesk", sans-serif`; ctx.textBaseline = 'middle';
+      HUBS.forEach(([name, la, lo, side], i) => {
+        const [x, y, z] = proj(la * D, lo * D); if (z <= 0) return;
+        const show = Math.max(0, Math.min(1, (age - i * .15) / .6)); if (!show) return;
+        const isHot = hot === name, pulse = reduce ? 0 : (t * .6 + i * .2) % 1;
+        ctx.globalAlpha = show;
+        ctx.fillStyle = `rgba(24,139,255,${.35 * (1 - pulse)})`; ctx.beginPath(); ctx.arc(x, y, (6 + pulse * 16) * dpr, 0, 7); ctx.fill();
+        ctx.fillStyle = isHot ? '#fff' : '#188bff'; ctx.beginPath(); ctx.arc(x, y, (isHot ? 7 : 5) * dpr, 0, 7); ctx.fill();
+        const o = 12 * dpr; let tx = x + o, ty = y, al = 'left';
+        if (side === 'l') { tx = x - o; al = 'right'; } if (side === 'b') { tx = x; ty = y + 18 * dpr; al = 'center'; } if (side === 't') { tx = x + 4 * dpr; ty = y - 16 * dpr; al = 'left'; }
+        ctx.textAlign = al; ctx.fillStyle = isHot ? '#7cc0ff' : 'rgba(235,242,250,.95)'; ctx.fillText(name, tx, ty);
+        ctx.globalAlpha = 1;
+      });
+    }
+    function loop(){ if (!running) return; t += 1 / 60; if (!dragging) lon0 = (50 + Math.sin(t * .18) * 10) * D; draw(); raf = requestAnimationFrame(loop); }
+    // drag to turn
+    let dragging = false, sx = 0, sy = 0, d0 = 0, l0 = 0;
+    cv.addEventListener('pointerdown', e => { dragging = true; sx = e.clientX; sy = e.clientY; d0 = drag; l0 = dragLat; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!dragging) return; drag = d0 - (e.clientX - sx) / W * 3; dragLat = Math.max(-.5, Math.min(.5, l0 + (e.clientY - sy) / W * 2)); if (reduce) draw(); });
+    cv.addEventListener('pointerup', () => { dragging = false; });
+    // highlight from the hub list
+    $$('.hublist [data-hub]').forEach(li => { const n = li.dataset.hub;
+      ['pointerenter', 'focus'].forEach(ev => li.addEventListener(ev, () => { hot = n; draw(); }));
+      ['pointerleave', 'blur'].forEach(ev => li.addEventListener(ev, () => { hot = null; draw(); })); });
+    new ResizeObserver(size).observe(box);
+    new IntersectionObserver(es => { const v = es[0].isIntersecting;
+      if (v && born < 0) born = t;
+      if (v && !reduce && !running) { running = true; loop(); } else if (!v) { running = false; cancelAnimationFrame(raf); }
+      if (reduce) draw(); }, { threshold: .15 }).observe(box);
+    document.fonts && document.fonts.ready.then(draw);
+  })();
+
+  /* ---- handoff cards: spotlight follows the pointer ---- */
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect();
+    c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); }));
+  if (!motion) $$('.card').forEach(c => c.classList.add('done'));
+
+  /* ---- map <-> hub list highlight ---- */
+  const hot = (name, on) => $$(`[data-hub="${name}"]`).forEach(el => el.classList.toggle('hot', on));
+  $$('[data-hub]').forEach(el => {
+    const n = el.dataset.hub;
+    ['pointerenter', 'focus'].forEach(ev => el.addEventListener(ev, () => hot(n, true)));
+    ['pointerleave', 'blur'].forEach(ev => el.addEventListener(ev, () => hot(n, false)));
+  });
+
+  /* ---- magnetic CTA button ---- */
+  if (motion) $$('main .btn').forEach(btn => {
+    btn.addEventListener('pointermove', e => { const r = btn.getBoundingClientRect();
+      btn.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * .25) + 'px'); btn.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * .35) + 'px'); });
+    btn.addEventListener('pointerleave', () => { btn.style.setProperty('--mx', '0px'); btn.style.setProperty('--my', '0px'); });
+  });
+
+  /* ---- scroll-linked: progress bar, header, photo, stages, proof, marquee, cta ---- */
+  const hdr = $('header'); const bar = document.createElement('span'); bar.className = 'bar'; bar.setAttribute('aria-hidden', 'true'); hdr.append(bar);
+  const fig = $('.people figure'), stages = $$('.stage'), bars = $$('.steps li'), proof = $('.proof'), mq = $('.marquee div'), cta = $('.cta-band'), ctaImg = $('.cta-band img');
+  let ticking = false, lastY = scrollY;
+  function onScroll(){
+    ticking = false;
+    const y = scrollY, H = innerHeight;
+    bar.style.setProperty('--sp', (y / (document.documentElement.scrollHeight - H)).toFixed(4));
+    if (motion) hdr.classList.toggle('hide', y > lastY && y > 400);
+    lastY = y;
+    if (motion && innerWidth > 900) {
+      const r = fig.getBoundingClientRect();
+      const k = clamp((H - r.top) / (H * .9));
+      fig.style.setProperty('--clip', ((1 - k) * 8).toFixed(2) + '%');
+      fig.style.setProperty('--k', k.toFixed(3));
+      const pr = proof.getBoundingClientRect(); const pk = clamp((H - pr.top) / (H * .8));
+      proof.style.setProperty('--pi', ((1 - pk) * 5).toFixed(2) + '%');
+      proof.style.setProperty('--pr', ((1 - pk) * 40).toFixed(1) + 'px');
+    }
+    if (motion) {
+      const mr = mq.parentElement.getBoundingClientRect();
+      mq.style.setProperty('--mq', (-(H - mr.top) * .35).toFixed(1) + 'px');
+      const cr = cta.getBoundingClientRect();
+      ctaImg.style.setProperty('--py', ((cr.top + cr.height / 2 - H / 2) * -.18).toFixed(1) + 'px');
+    }
+    let idx = -1;
+    stages.forEach((s, i) => { if (s.getBoundingClientRect().top < H * .6) idx = i; });
+    bars.forEach((b, i) => b.classList.toggle('on', i <= idx));
+    stages.forEach((s, i) => s.classList.toggle('cur', i === idx));
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+})();
+</script>
+</body>
+</html>
